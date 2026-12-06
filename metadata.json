@@ -1,0 +1,8 @@
+{
+  "name": "Monalisha — The Writer's Desk",
+  "description": "Portfolio of Monalisha, content writer and story creator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

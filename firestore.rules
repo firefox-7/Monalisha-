@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['name', 'companyRole', 'email', 'message', 'createdAt'])
+        && data.keys().hasOnly(['name', 'companyRole', 'email', 'message', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.companyRole is string
+        && data.companyRole.size() <= 160
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 180
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.message is string
+        && data.message.size() >= 10
+        && data.message.size() <= 2000
+        && data.createdAt == request.time;
+    }
+
+    // Create-only public hiring inquiry drop-box.
+    // No public read, list, update, or delete is permitted to isolate sender PII.
+    match /contactMessages/{messageId} {
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming());
+      allow get, list, update, delete: if false;
+    }
+  }
+}

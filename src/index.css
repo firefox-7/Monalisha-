@@ -1,0 +1,501 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FAF6F0;
+  --card: #FFFDF9;
+  --border: rgba(26, 38, 57, 0.12);
+  --ink: #1A2639;
+  --muted: #4E5B6E;
+  --accent: #C85A32;
+  --accent-hover: #A94622;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-note: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  /* Tiled paper texture at low opacity over #FAF6F0 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/assets/aistudio/file_00000000176481f89cfe17031a6bfb8e_63985401.png");
+    background-repeat: repeat;
+    background-size: 560px 560px;
+    opacity: 0.24;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-note {
+  font-family: var(--font-note);
+}
+
+/* Editorial card surface */
+.editorial-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px -14px rgba(26, 38, 57, 0.16);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 90, 50, 0.28);
+  box-shadow: 0 14px 30px -18px rgba(26, 38, 57, 0.22);
+}
+
+/* Lined notebook paper for "In Her Own Words" */
+.lined-sheet {
+  background-color: var(--card);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent 34px,
+      rgba(200, 90, 50, 0.24) 34px,
+      rgba(200, 90, 50, 0.24) 35.5px,
+      transparent 35.5px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(26, 38, 57, 0.08) 31px,
+      rgba(26, 38, 57, 0.08) 32px
+    );
+  background-position: 0 0, 0 10px;
+}
+
+@media (max-width: 639px) {
+  .lined-sheet {
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 0,
+        transparent 20px,
+        rgba(200, 90, 50, 0.22) 20px,
+        rgba(200, 90, 50, 0.22) 21.5px,
+        transparent 21.5px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(26, 38, 57, 0.08) 31px,
+        rgba(26, 38, 57, 0.08) 32px
+      );
+  }
+}
+
+/* Gentle scroll fade-up */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   Interactive Writer's Desk Hero Animations (transform / opacity only)
+   ========================================================================== */
+
+/* Clipped object lift */
+.desk-obj {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.desk-obj-lifted {
+  transform: scale(1.045);
+}
+
+.desk-obj-lifted-subtle {
+  transform: scale(1.032);
+}
+
+/* Plant jar gentle bounce */
+@keyframes plantJarBounce {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.048, 0.98);
+  }
+  58% {
+    transform: scale(0.99, 1.038);
+  }
+  80% {
+    transform: scale(1.015, 0.995);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.desk-plant-bounce {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: plantJarBounce 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Falling terracotta leaves from plant */
+@keyframes leafDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+  }
+  14% {
+    opacity: 0.92;
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(var(--leaf-mid-x, 22px), 105px, 0) rotate(var(--leaf-mid-rot, 24deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--leaf-end-x, -16px), 235px, 0) rotate(var(--leaf-end-rot, -34deg)) scale(0.85);
+  }
+}
+
+.desk-falling-leaf {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: leafDrift var(--leaf-dur, 2400ms) cubic-bezier(0.25, 0.1, 0.35, 1) var(--leaf-delay, 0ms) forwards;
+}
+
+/* Ambient lamp bulb flicker */
+@keyframes bulbSubtleFlicker {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  44% {
+    opacity: 0.88;
+    transform: scale(1.04);
+  }
+  47% {
+    opacity: 0.66;
+    transform: scale(0.99);
+  }
+  51% {
+    opacity: 0.92;
+    transform: scale(1.05);
+  }
+  75% {
+    opacity: 0.78;
+    transform: scale(1.02);
+  }
+}
+
+.desk-bulb-glow {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: bulbSubtleFlicker 5.5s ease-in-out infinite;
+}
+
+/* Ambient + boosted teacup steam */
+@keyframes deskSteamRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.9);
+  }
+  22% {
+    opacity: var(--steam-peak, 0.52);
+  }
+  70% {
+    opacity: calc(var(--steam-peak, 0.52) * 0.65);
+    transform: translate3d(10px, -44px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-6px, -110px, 0) scale(1.18);
+  }
+}
+
+.desk-steam-path {
+  opacity: 0;
+  animation: deskSteamRise var(--steam-dur, 6.2s) ease-in-out var(--steam-delay, 0s) infinite;
+}
+
+.desk-steam-strong .desk-steam-path {
+  animation-duration: 2.6s;
+}
+
+/* Dust motes floating slowly inside lamp cone */
+@keyframes deskDustFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.75);
+  }
+  28% {
+    opacity: var(--dust-op, 0.55);
+  }
+  65% {
+    opacity: calc(var(--dust-op, 0.55) * 0.55);
+    transform: translate3d(var(--dust-dx, 14px), -22px, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--dust-dx, 14px) * -0.5), -56px, 0) scale(0.7);
+  }
+}
+
+.desk-dust-mote {
+  opacity: 0;
+  animation: deskDustFloat var(--dust-dur, 7.5s) ease-in-out var(--dust-delay, 0s) infinite;
+}
+
+/* Pen-triggered ink stroke across the notebook */
+@keyframes penInkDraw {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0.9;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.82;
+  }
+}
+
+.desk-pen-stroke {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: penInkDraw 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* One-time soft discovery pulse after 3 seconds */
+@keyframes discoveryPulseOnce {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  38% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.desk-discovery-pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: discoveryPulseOnce 1500ms cubic-bezier(0.22, 1, 0.36, 1) 3000ms 1 forwards;
+}
+
+/* Subtle ink-drop ripple where visitor touches hero */
+@keyframes heroInkRipple {
+  0% {
+    opacity: 0.44;
+    transform: translate3d(-50%, -50%, 0) scale(0.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(2.4);
+  }
+}
+
+.desk-ink-ripple {
+  border-radius: 49% 51% 48% 52% / 51% 48% 52% 49%;
+  animation: heroInkRipple 1450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reading drawer slide-in */
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reading-drawer-panel {
+  animation: drawerSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Logo lightbox zoom-in */
+@keyframes logoLightboxZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.logo-lightbox-card {
+  animation: logoLightboxZoom 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Self-drawing ink timeline line */
+.timeline-ink-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-ink-path.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+/* Pause ambient animations when hero is off-screen or tab hidden */
+.hero-paused,
+.hero-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Screen vs. A4 Print Résumé visibility */
+.print-only-resume {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .screen-only-app {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .timeline-ink-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .desk-obj,
+  .editorial-card {
+    transition: none !important;
+  }
+
+  .desk-plant-bounce,
+  .desk-falling-leaf,
+  .desk-bulb-glow,
+  .desk-steam-path,
+  .desk-dust-mote,
+  .desk-discovery-pulse,
+  .desk-ink-ripple,
+  .reading-drawer-panel,
+  .logo-lightbox-card {
+    animation: none !important;
+  }
+
+  .desk-falling-leaf,
+  .desk-dust-mote,
+  .desk-discovery-pulse,
+  .desk-ink-ripple {
+    display: none !important;
+  }
+
+  .desk-pen-stroke {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

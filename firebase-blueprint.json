@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A hiring or recruiter inquiry submitted through Monalisha's portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Sender full name"
+        },
+        "companyRole": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Optional sender company or hiring role"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Sender email address"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Inquiry message body"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set by Firestore on creation"
+        }
+      },
+      "required": ["name", "companyRole", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/contactMessages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ContactMessage"
+      },
+      "description": "Create-only inbox for recruiter and hiring contact messages. Public read, update, and delete are strictly denied."
+    }
+  }
+}
